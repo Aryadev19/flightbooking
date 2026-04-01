@@ -4,15 +4,18 @@ import static com.flightbooking.flightbooking_backend.dto.BookingDtos.BookingRes
 import static com.flightbooking.flightbooking_backend.dto.BookingDtos.CreateBookingRequest;
 
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.flightbooking.flightbooking_backend.model.AppUser;
@@ -75,6 +78,21 @@ public class BookingController {
             .stream()
             .map(this::toBookingResponse)
             .toList();
+   }
+
+   @DeleteMapping("/{bookingId}")
+   public Map<String, Boolean> deleteBooking(@PathVariable String bookingId) {
+      Booking booking = bookingRepository.findById(bookingId)
+            .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Booking not found"));
+
+      Flight flight = booking.getFlight();
+      if (flight != null) {
+         flight.setAvailableSeats(flight.getAvailableSeats() + 1);
+         flightRepository.save(flight);
+      }
+
+      bookingRepository.delete(booking);
+      return Map.of("deleted", true);
    }
 
    private BookingResponse toBookingResponse(Booking booking) {

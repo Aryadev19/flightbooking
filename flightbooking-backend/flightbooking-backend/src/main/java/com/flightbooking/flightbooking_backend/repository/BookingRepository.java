@@ -12,4 +12,6 @@ public interface BookingRepository extends JpaRepository<Booking, String> {
    List<Booking> findByFlightIdOrderByBookedAtDesc(Long flightId);
 
    long countByFlightId(Long flightId);
+
+   long deleteByFlightId(Long flightId);
 }

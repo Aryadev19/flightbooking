@@ -84,6 +84,7 @@ public class FlightController {
          throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Flight not found");
       }
 
+      bookingRepository.deleteByFlightId(flightId);
       flightRepository.deleteById(flightId);
       return Map.of("deleted", true);
    }
