@@ -1,0 +1,52 @@
+<div class="page-container">
+  <app-header />
+
+  @if (!flight()) {
+    <section class="card">
+      <h2>Flight Not Found</h2>
+      <p>The selected flight does not exist.</p>
+      <a routerLink="/flights">Back to flights</a>
+    </section>
+  } @else {
+    <section class="card">
+      <h2>Book Flight</h2>
+      <p>
+        {{ flight()!.airline }} • {{ flight()!.flightNumber }} | {{ flight()!.from }} →
+        {{ flight()!.to }} | {{ flight()!.departureTime }} - {{ flight()!.arrivalTime }}
+      </p>
+      <p><strong>Fare:</strong> {{ totalPrice() | currency: 'INR' }}</p>
+
+      <form [formGroup]="bookingForm" (ngSubmit)="submit()" class="booking-form">
+        <label>
+          Passenger Name
+          <input type="text" formControlName="passengerName" placeholder="Full Name" />
+        </label>
+
+        <label>
+          Passenger Age
+          <input type="number" formControlName="passengerAge" min="1" />
+        </label>
+
+        <label>
+          Travel Date
+          <input type="date" formControlName="travelDate" />
+        </label>
+
+        <label>
+          Seat Preference
+          <select formControlName="seatPreference">
+            <option value="Window">Window</option>
+            <option value="Aisle">Aisle</option>
+            <option value="Middle">Middle</option>
+          </select>
+        </label>
+
+        <button type="submit">Confirm Booking</button>
+      </form>
+
+      @if (successMessage()) {
+        <p class="success">{{ successMessage() }}</p>
+      }
+    </section>
+  }
+</div>

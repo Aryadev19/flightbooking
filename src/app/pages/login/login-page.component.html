@@ -1,0 +1,44 @@
+<div class="login-page">
+  <div class="login-card">
+    <h1>Welcome to FlightBooking</h1>
+    <p>Login to search and book available flights.</p>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+      <fieldset>
+        <legend>Login As</legend>
+        <label class="role-option">
+          <input type="radio" value="passenger" formControlName="role" />
+          Passenger
+        </label>
+        <label class="role-option">
+          <input type="radio" value="admin" formControlName="role" />
+          Admin
+        </label>
+      </fieldset>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </label>
+      @if (loginForm.controls.email.invalid && loginForm.controls.email.touched) {
+        <small class="error">Please enter a valid email address.</small>
+      }
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="At least 4 characters" />
+      </label>
+      @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+        <small class="error">Password should be at least 4 characters.</small>
+      }
+
+      @if (loginError()) {
+        <p class="error banner">{{ loginError() }}</p>
+      }
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="hint">Demo: choose role, enter any valid email, and password with 4+ characters.</p>
+  </div>
+</div>

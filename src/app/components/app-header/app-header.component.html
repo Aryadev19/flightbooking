@@ -1,0 +1,24 @@
+<header class="app-header">
+  <div class="brand">
+    <span class="logo">✈</span>
+    <div>
+      <h1>FlightBooking</h1>
+      <p>Book your trip in minutes</p>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/flights" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+      >Flights</a
+    >
+    @if (!isAdmin()) {
+      <a routerLink="/bookings" routerLinkActive="active">My Bookings</a>
+    }
+  </nav>
+
+  <div class="user-info">
+    <span class="role-badge">{{ userRole() }}</span>
+    <span>{{ userEmail() }}</span>
+    <button type="button" (click)="logout()">Logout</button>
+  </div>
+</header>

@@ -1,0 +1,56 @@
+<div class="page-container">
+  <app-header />
+
+  @if (!flight()) {
+    <section class="card">
+      <h2>Flight Not Found</h2>
+      <p>Could not load selected flight details.</p>
+      <a routerLink="/flights">Back to flights</a>
+    </section>
+  } @else {
+    <section class="card">
+      <div class="title-row">
+        <h2>Passenger List</h2>
+        <a routerLink="/flights">Back to flights</a>
+      </div>
+
+      <p>
+        <strong>{{ flight()!.airline }} • {{ flight()!.flightNumber }}</strong>
+        | {{ flight()!.from }} → {{ flight()!.to }} | {{ flight()!.departureTime }} -
+        {{ flight()!.arrivalTime }}
+      </p>
+      <p><strong>Total passengers booked:</strong> {{ passengers().length }}</p>
+
+      @if (passengers().length === 0) {
+        <p>No passengers have booked this flight yet.</p>
+      } @else {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Passenger</th>
+                <th>Age</th>
+                <th>Email</th>
+                <th>Travel Date</th>
+                <th>Seat</th>
+                <th>Booked At</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (passenger of passengers(); track passenger.id) {
+                <tr>
+                  <td>{{ passenger.passengerName }}</td>
+                  <td>{{ passenger.passengerAge }}</td>
+                  <td>{{ passenger.userEmail }}</td>
+                  <td>{{ passenger.travelDate | date: 'mediumDate' }}</td>
+                  <td>{{ passenger.seatPreference }}</td>
+                  <td>{{ passenger.bookedAt | date: 'medium' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</div>

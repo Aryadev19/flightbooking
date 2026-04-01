@@ -1,0 +1,129 @@
+<div class="page-container">
+  <app-header />
+
+  @if (isAdmin()) {
+    <section class="admin-card">
+      <h2>Admin Controls</h2>
+      <p>Add or manage flights from this panel.</p>
+
+      <form [formGroup]="addFlightForm" class="add-grid" (ngSubmit)="addFlight()">
+        <label>
+          Airline
+          <input type="text" formControlName="airline" placeholder="Airline name" />
+        </label>
+
+        <label>
+          Flight Number
+          <input type="text" formControlName="flightNumber" placeholder="e.g. AB123" />
+        </label>
+
+        <label>
+          From
+          <input type="text" formControlName="from" placeholder="Source city" />
+        </label>
+
+        <label>
+          To
+          <input type="text" formControlName="to" placeholder="Destination city" />
+        </label>
+
+        <label>
+          Departure
+          <input type="text" formControlName="departureTime" placeholder="HH:mm" />
+        </label>
+
+        <label>
+          Arrival
+          <input type="text" formControlName="arrivalTime" placeholder="HH:mm" />
+        </label>
+
+        <label>
+          Duration
+          <input type="text" formControlName="duration" placeholder="e.g. 2h 15m" />
+        </label>
+
+        <label>
+          Price (INR)
+          <input type="number" min="1" formControlName="price" />
+        </label>
+
+        <label>
+          Available Seats
+          <input type="number" min="1" formControlName="availableSeats" />
+        </label>
+
+        <button type="submit">Add Flight</button>
+      </form>
+    </section>
+  }
+
+  <section class="search-card">
+    <h2>Search Flights</h2>
+    <form [formGroup]="searchForm" class="search-grid">
+      <label>
+        From
+        <input type="text" formControlName="from" placeholder="e.g. Delhi" />
+      </label>
+
+      <label>
+        To
+        <input type="text" formControlName="to" placeholder="e.g. Mumbai" />
+      </label>
+
+      <label>
+        Departure Date
+        <input type="date" formControlName="departureDate" />
+      </label>
+
+      <label>
+        Passengers
+        <input type="number" min="1" max="9" formControlName="passengers" />
+      </label>
+    </form>
+
+    <div class="actions">
+      <button type="button" (click)="search()">Search</button>
+      <button type="button" class="secondary" (click)="reset()">Reset</button>
+    </div>
+  </section>
+
+  <section class="flight-results">
+    <div class="results-header">
+      <h2>Available Flights</h2>
+      <p>{{ flights().length }} results</p>
+    </div>
+
+    @if (flights().length === 0) {
+      <p class="empty">No flights found for this search criteria.</p>
+    } @else {
+      <div class="cards">
+        @for (flight of flights(); track flight.id) {
+          <article class="flight-card">
+            <div>
+              <h3>{{ flight.airline }} • {{ flight.flightNumber }}</h3>
+              <p>{{ flight.from }} → {{ flight.to }}</p>
+              <p>{{ flight.departureTime }} - {{ flight.arrivalTime }} ({{ flight.duration }})</p>
+              <p>Seats left: {{ flight.availableSeats }}</p>
+              @if (isAdmin()) {
+                <p><strong>Passengers booked:</strong> {{ passengerCount(flight.id) }}</p>
+              }
+            </div>
+            <div class="right">
+              <strong>{{ flight.price | currency: 'INR' }}</strong>
+              @if (isAdmin()) {
+                <a class="admin-link" [routerLink]="['/admin/flights', flight.id, 'passengers']"
+                  >View Passengers</a
+                >
+                <button type="button" class="danger" (click)="deleteFlight(flight.id)">
+                  Delete Flight
+                </button>
+              } @else {
+                <a [routerLink]="['/book', flight.id]">Book now</a>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>

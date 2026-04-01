@@ -1,0 +1,28 @@
+<div class="page-container">
+  <app-header />
+
+  <section class="card">
+    <div class="header-row">
+      <h2>My Bookings</h2>
+      <a routerLink="/flights">Book another flight</a>
+    </div>
+
+    @if (bookings().length === 0) {
+      <p>No bookings yet. Search flights and book your first trip.</p>
+    } @else {
+      <div class="booking-grid">
+        @for (booking of bookings(); track booking.id) {
+          <article class="booking-card">
+            <h3>{{ booking.flight?.airline }} • {{ booking.flight?.flightNumber }}</h3>
+            <p>{{ booking.flight?.from }} → {{ booking.flight?.to }}</p>
+            <p>Passenger: {{ booking.passengerName }} ({{ booking.passengerAge }} yrs)</p>
+            <p>Travel date: {{ booking.travelDate | date: 'mediumDate' }}</p>
+            <p>Seat: {{ booking.seatPreference }}</p>
+            <p>Booked on: {{ booking.bookedAt | date: 'medium' }}</p>
+            <strong>{{ booking.totalPrice | currency: 'INR' }}</strong>
+          </article>
+        }
+      </div>
+    }
+  </section>
+</div>
